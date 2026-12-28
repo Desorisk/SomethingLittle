@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#DAB4F9">
+  <title>something i need to say ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Bangers&family=Lobster&family=Special+Elite&family=Caveat:wght@500;700&family=Chewy&family=Patrick+Hand&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bouquet.css">
+</head>
+<body>
+
+  <!-- ============ Shared SVG art (filters, gradients, stickers) ============ -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- fibrous, slightly crumpled paper -->
+      <filter id="fx-paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".05 .06" numOctaves="5" seed="8" result="n"/>
+        <feDiffuseLighting in="n" lighting-color="#fff" surfaceScale=".62" diffuseConstant="1.13" result="lit">
+          <feDistantLight azimuth="225" elevation="62"/>
+        </feDiffuseLighting>
+        <feBlend in="SourceGraphic" in2="lit" mode="multiply" result="b"/>
+        <feComposite in="b" in2="SourceAlpha" operator="in"/>
+      </filter>
+
+      <!-- inflated, glossy sticker look -->
+      <filter id="fx-puffy" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="h"/>
+        <feDiffuseLighting in="h" lighting-color="#fff" surfaceScale="7" diffuseConstant="1.2" result="d">
+          <feDistantLight azimuth="235" elevation="58"/>
+        </feDiffuseLighting>
+        <feBlend in="SourceGraphic" in2="d" mode="multiply" result="base"/>
+        <feSpecularLighting in="h" lighting-color="#fff" surfaceScale="6" specularConstant=".85" specularExponent="26" result="s">
+          <feDistantLight azimuth="235" elevation="48"/>
+        </feSpecularLighting>
+        <feComposite in="base" in2="s" operator="arithmetic" k2="1" k3=".8" result="sum"/>
+        <feComposite in="sum" in2="SourceAlpha" operator="in"/>
+      </filter>
+
+      <radialGradient id="g-petal" cx="50%" cy="100%" r="100%">
+        <stop offset="0" stop-color="#F3DDB4"/><stop offset=".4" stop-color="#FFFAF0"/><stop offset="1" stop-color="#fff"/>
+      </radialGradient>
+      <radialGradient id="g-daisy-eye" cx="38%" cy="32%" r="75%">
+        <stop offset="0" stop-color="#FFE68A"/><stop offset=".55" stop-color="#F9C440"/><stop offset="1" stop-color="#D98F1F"/>
+      </radialGradient>
+      <pattern id="p-dots" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+        <rect width="26" height="26" fill="#C091E8"/><circle cx="13" cy="13" r="4" fill="#F3E3FF"/>
+      </pattern>
+
+      <path id="petal" d="M0-16C-17-34-19-76-6-90Q0-95 6-90C19-76 17-34 0-16Z" fill="url(#g-petal)" stroke="#E5D3B8" stroke-width="1"/>
+      <!-- die-cut sticker: soft inner shading plus a white outline -->
+      <filter id="fx-sticker" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="h"/>
+        <feDiffuseLighting in="h" lighting-color="#fff" surfaceScale="6" diffuseConstant="1.15" result="d">
+          <feDistantLight azimuth="235" elevation="62"/>
+        </feDiffuseLighting>
+        <feBlend in="SourceGraphic" in2="d" mode="multiply" result="m"/>
+        <feComposite in="m" in2="SourceAlpha" operator="in" result="lit"/>
+        <feMorphology in="SourceAlpha" operator="dilate" radius="4"/>
+        <feGaussianBlur stdDeviation="2.5"/>
+        <feComponentTransfer result="o"><feFuncA type="linear" slope="7" intercept="-2.4"/></feComponentTransfer>
+        <feFlood flood-color="#fff"/>
+        <feComposite in2="o" operator="in" result="outline"/>
+        <feMerge><feMergeNode in="outline"/><feMergeNode in="lit"/></feMerge>
+      </filter>
+
+      <radialGradient id="g-fur" cx="42%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFEFA"/><stop offset=".6" stop-color="#FFF3E2"/><stop offset="1" stop-color="#EFD3B4"/></radialGradient>
+      <linearGradient id="g-ginger" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBC98D"/><stop offset="1" stop-color="#E9A25C"/></linearGradient>
+      <radialGradient id="g-eye" cx="50%" cy="85%" r="75%"><stop offset="0" stop-color="#A8643A"/><stop offset=".55" stop-color="#4A2630"/><stop offset="1" stop-color="#2A1424"/></radialGradient>
+      <linearGradient id="g-tulip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC4D8"/><stop offset="1" stop-color="#F0709D"/></linearGradient>
+      <linearGradient id="g-tulip-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE0EA"/><stop offset="1" stop-color="#F78DB1"/></linearGradient>
+      <radialGradient id="g-berry" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#FF8A86"/><stop offset=".5" stop-color="#EC4452"/><stop offset="1" stop-color="#B81F3C"/></radialGradient>
+      <radialGradient id="g-ham" cx="45%" cy="25%" r="80%"><stop offset="0" stop-color="#FFD9A0"/><stop offset=".6" stop-color="#F0B26B"/><stop offset="1" stop-color="#CF8743"/></radialGradient>
+      <radialGradient id="g-dog" cx="45%" cy="25%" r="85%"><stop offset="0" stop-color="#FFE9C9"/><stop offset=".6" stop-color="#F0C592"/><stop offset="1" stop-color="#CF9558"/></radialGradient>
+      <linearGradient id="g-lav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ECD6FF"/><stop offset="1" stop-color="#C091E8"/></linearGradient>
+      <linearGradient id="g-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF4"/><stop offset="1" stop-color="#F7E3BB"/></linearGradient>
+      <radialGradient id="g-lens" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#B79BE8"/><stop offset=".45" stop-color="#4B2F7A"/><stop offset="1" stop-color="#1E1033"/></radialGradient>
+      <radialGradient id="g-heart" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#FFC1D6"/><stop offset=".55" stop-color="#F57BA5"/><stop offset="1" stop-color="#D64C80"/></radialGradient>
+
+      <path id="heart-path" d="M0 26C-34 4-32-24-15-26C-6-27-1-20 0-14C1-20 6-27 15-26C32-24 34 4 0 26Z"/>
+
+      <g id="bow">
+        <path fill="currentColor" d="M-4 6C-14 30-26 48-42 58L-24 62L-14 76C-2 52 4 28 4 8ZM4 6C14 30 26 48 42 58L24 62L14 76C2 52-4 28-4 8Z"/>
+        <path fill="currentColor" d="M0 0C-20-34-62-44-70-28C-77-8-73 22-60 28C-40 35-14 16 0 0ZM0 0C20-34 62-44 70-28C77-8 73 22 60 28C40 35 14 16 0 0Z"/>
+        <path fill="none" stroke="#4B2263" stroke-opacity=".22" stroke-width="4" stroke-linecap="round" d="M-14-3C-30-14-44-18-54-16M-14 4C-30 12-42 14-52 12M14-3C30-14 44-18 54-16M14 4C30 12 42 14 52 12"/>
+        <rect x="-13" y="-14" width="26" height="28" rx="11" fill="currentColor"/><rect x="-13" y="-14" width="26" height="28" rx="11" fill="#4B2263" opacity=".13"/>
+        <path stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round" d="M-5-7V3"/>
+      </g>
+
+      <g id="tulip">
+        <path d="M0-4C4 30-2 60 0 100" fill="none" stroke="#6FA765" stroke-width="7" stroke-linecap="round"/>
+        <path d="M0 80C-30 60-34 26-28 8C-10 24 0 48 0 80Z" fill="#8CC27C"/>
+        <path d="M0 0C-27 0-32-28-23-56C-8-48 2-30 0 0ZM0 0C27 0 32-28 23-56C8-48-2-30 0 0Z" fill="url(#g-tulip)"/>
+        <path d="M0 0C-19-8-18-40 0-60C18-40 19-8 0 0Z" fill="url(#g-tulip-mid)" stroke="#EE7FA6" stroke-opacity=".5" stroke-width="1.5"/>
+      </g>
+
+      <g id="berry">
+        <path d="M0 38C-28 20-38-8-28-22C-17-33 17-33 28-22C38-8 28 20 0 38Z" fill="url(#g-berry)"/>
+        <g fill="#FFE08A"><ellipse cx="-14" cy="-8" rx="2" ry="3.4"/><ellipse cx="2" cy="-6" rx="2" ry="3.4"/><ellipse cx="17" cy="-9" rx="2" ry="3.4"/><ellipse cx="-8" cy="7" rx="2" ry="3.4"/><ellipse cx="9" cy="7" rx="2" ry="3.4"/><ellipse cx="0" cy="21" rx="2" ry="3.4"/></g>
+        <path d="M0-24C-8-16-18-14-27-19C-20-25-14-30-6-30C-6-36-3-42 2-44C5-40 5-35 5-30C14-30 21-25 27-19C18-14 8-16 0-24Z" fill="#7DB56B"/>
+      </g>
+
+      <g id="kit-body">
+        <path d="M222 326C288 336 306 286 280 252" fill="none" stroke="url(#g-ginger)" stroke-width="28" stroke-linecap="round"/>
+        <path d="M284 262L280 252" fill="none" stroke="#FFF3E2" stroke-width="28" stroke-linecap="round"/>
+        <path d="M98 178C56 240 58 340 98 352H222C262 340 264 240 222 178Z" fill="url(#g-fur)"/>
+        <path d="M232 194C254 232 260 300 240 334C222 318 214 250 232 194Z" fill="url(#g-ginger)" opacity=".8"/>
+        <ellipse cx="116" cy="350" rx="36" ry="20" fill="url(#g-fur)"/><ellipse cx="204" cy="350" rx="36" ry="20" fill="url(#g-fur)"/>
+        <path d="M106 356V347M120 357V347M194 357V347M208 356V347" stroke="#D9B48F" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g id="kit-head">
+        <path d="M-84-24C-98-76-90-116-74-118C-58-118-30-92-16-70Z" fill="url(#g-fur)"/>
+        <path d="M84-24C98-76 90-116 74-118C58-118 30-92 16-70Z" fill="url(#g-ginger)"/>
+        <path d="M-74-46C-82-76-78-96-71-98C-62-96-46-82-38-70ZM74-46C82-76 78-96 71-98C62-96 46-82 38-70Z" fill="#F9B4C4"/>
+        <path d="M0-80C60-80 100-44 100 6C100 54 56 76 0 76S-100 54-100 6C-100-44-60-80 0-80Z" fill="url(#g-fur)"/>
+        <path d="M14-79C66-76 100-44 100 4C82 10 54 2 38-20C24-38 14-58 14-79Z" fill="url(#g-ginger)" opacity=".92"/>
+        <path d="M-4-76V-54M-20-72L-16-54" stroke="#EBB27A" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="-66" cy="38" rx="17" ry="10" fill="#FF9DB4" opacity=".55"/><ellipse cx="66" cy="38" rx="17" ry="10" fill="#FF9DB4" opacity=".55"/>
+        <ellipse cx="-42" cy="10" rx="19" ry="22" fill="url(#g-eye)"/><ellipse cx="42" cy="10" rx="19" ry="22" fill="url(#g-eye)"/>
+        <g fill="#fff"><circle cx="-48" cy="1" r="7.5"/><circle cx="36" cy="1" r="7.5"/><circle cx="-35" cy="19" r="3.6"/><circle cx="49" cy="19" r="3.6"/></g>
+        <path d="M-7 28C-3 25 3 25 7 28C6 33 3 36 0 36S-6 33-7 28Z" fill="#EE7F97"/>
+        <path d="M-15 40C-12 48-3 48 0 37C3 48 12 48 15 40" fill="none" stroke="#7A4650" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M-78 24L-108 18M-78 34L-108 38M78 24L108 18M78 34L108 38" stroke="#C99F7C" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+      </g>
+      <g id="kit-paws">
+        <ellipse cx="116" cy="284" rx="26" ry="20" transform="rotate(18 116 284)" fill="url(#g-fur)" stroke="#E6C6A3" stroke-width="2"/>
+        <ellipse cx="204" cy="284" rx="26" ry="20" transform="rotate(-18 204 284)" fill="url(#g-fur)" stroke="#E6C6A3" stroke-width="2"/>
+        <path d="M126 279L132 285M121 288L128 292M194 279L188 285M199 288L192 292" stroke="#D9B48F" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </defs>
+
+    <symbol id="star" viewBox="0 0 100 100">
+      <path filter="url(#fx-puffy)" fill="currentColor" stroke="currentColor" stroke-width="15" stroke-linejoin="round"
+        d="M50 15 60.6 37.4 85 40.8 67.2 58 71.6 82.4 50 70.6 28.4 82.4 32.8 58 15 40.8 39.4 37.4Z"/>
+    </symbol>
+
+    <symbol id="daisy" viewBox="-100 -100 200 200">
+      <g id="daisy-back" transform="rotate(14)">
+        <use href="#petal"/><use href="#petal" transform="rotate(30)"/><use href="#petal" transform="rotate(60)"/>
+        <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(150)"/>
+        <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(210)"/><use href="#petal" transform="rotate(240)"/>
+        <use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(300)"/><use href="#petal" transform="rotate(330)"/>
+      </g>
+      <use href="#daisy-back" transform="rotate(15) scale(.88)"/>
+      <circle r="27" cy="3" fill="#B98A4A" opacity=".35"/>
+      <circle r="25" fill="url(#g-daisy-eye)"/>
+      <g fill="none" stroke="#C97F18" stroke-linecap="round" stroke-width="3.2" opacity=".6">
+        <circle r="18" stroke-dasharray="0 6.3"/><circle r="11" stroke-dasharray="0 5.8"/><circle r="4" stroke-dasharray="0 5"/>
+      </g>
+    </symbol>
+
+    <!-- ============ Stickers ============ -->
+    <symbol id="kitten-tulips" viewBox="0 0 330 400">
+      <g filter="url(#fx-sticker)" transform="translate(4 14)">
+        <use href="#kit-body"/>
+        <use href="#kit-head" transform="translate(160 122)"/>
+        <g color="#C79BEE"><use href="#bow" transform="translate(100 38) rotate(-24) scale(.52)"/></g>
+        <use href="#tulip" transform="translate(116 252) rotate(-24) scale(.78)"/><use href="#tulip" transform="translate(204 252) rotate(24) scale(.78)"/>
+        <use href="#tulip" transform="translate(138 244) rotate(-10) scale(.84)"/><use href="#tulip" transform="translate(182 244) rotate(10) scale(.84)"/>
+        <use href="#tulip" transform="translate(160 256) scale(.9)"/>
+        <path d="M106 262C124 276 142 262 160 274C178 262 196 276 214 262L172 344H148Z" fill="url(#g-lav)"/>
+        <path d="M160 274L160 344M128 270L152 340M192 270L168 340" stroke="#9B6FC4" stroke-opacity=".35" stroke-width="2.5"/>
+        <g color="#F7A8C4"><use href="#bow" transform="translate(160 318) scale(.36)"/></g>
+        <use href="#kit-paws"/>
+      </g>
+    </symbol>
+
+    <symbol id="kitten-berries" viewBox="0 0 330 400">
+      <g filter="url(#fx-sticker)" transform="translate(4 14)">
+        <use href="#kit-body"/>
+        <use href="#kit-head" transform="translate(160 122) rotate(-4)"/>
+        <g color="#F58BAE"><use href="#bow" transform="translate(222 34) rotate(24) scale(.52)"/></g>
+        <use href="#berry" transform="translate(126 246) rotate(-16) scale(.95)"/><use href="#berry" transform="translate(194 246) rotate(16) scale(.95)"/>
+        <use href="#berry" transform="translate(160 262) scale(1.22)"/>
+        <use href="#kit-paws"/>
+      </g>
+    </symbol>
+
+    <symbol id="kitten-search" viewBox="0 0 330 400">
+      <g filter="url(#fx-sticker)" transform="translate(4 14)">
+        <use href="#kit-body"/>
+        <use href="#kit-head" transform="translate(160 122) rotate(4)"/>
+        <g color="#C79BEE"><use href="#bow" transform="translate(160 208) scale(.5)"/></g>
+        <g transform="translate(206 268) rotate(24)">
+          <rect x="-7" y="8" width="14" height="58" rx="7" fill="#9B6FC4"/>
+          <circle cy="-26" r="36" fill="#E9F6FF" fill-opacity=".88" stroke="#9B6FC4" stroke-width="10"/>
+          <path d="M-19-32C-16-43-8-48 2-48" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <use href="#kit-paws"/>
+      </g>
+    </symbol>
+
+    <symbol id="hamster" viewBox="0 0 330 330">
+      <g filter="url(#fx-sticker)" transform="translate(5 8)">
+        <circle cx="76" cy="66" r="33" fill="url(#g-ham)"/><circle cx="244" cy="66" r="33" fill="url(#g-ham)"/>
+        <circle cx="78" cy="68" r="18" fill="#F7AFBB"/><circle cx="242" cy="68" r="18" fill="#F7AFBB"/>
+        <ellipse cx="112" cy="298" rx="32" ry="15" fill="#F7AFBB"/><ellipse cx="208" cy="298" rx="32" ry="15" fill="#F7AFBB"/>
+        <path d="M160 32C246 32 292 102 292 190C292 264 238 300 160 300S28 264 28 190C28 102 74 32 160 32Z" fill="url(#g-ham)"/>
+        <path d="M160 128C182 96 262 116 270 190C274 258 224 292 160 292S46 258 50 190C58 116 138 96 160 128Z" fill="#FFF9EE"/>
+        <path d="M160 40V92M138 44L144 82M182 44L176 82" stroke="#C98542" stroke-width="8" stroke-linecap="round" opacity=".6"/>
+        <ellipse cx="78" cy="204" rx="22" ry="13" fill="#FF9DB4" opacity=".6"/><ellipse cx="242" cy="204" rx="22" ry="13" fill="#FF9DB4" opacity=".6"/>
+        <ellipse cx="108" cy="162" rx="30" ry="34" fill="url(#g-eye)"/><ellipse cx="212" cy="162" rx="30" ry="34" fill="url(#g-eye)"/>
+        <g fill="#fff"><circle cx="99" cy="148" r="12"/><circle cx="203" cy="148" r="12"/><circle cx="120" cy="175" r="6"/><circle cx="224" cy="175" r="6"/><path d="M86 180C96 194 120 194 130 180C122 188 94 188 86 180ZM190 180C200 194 224 194 234 180C226 188 198 188 190 180Z" opacity=".75"/></g>
+        <path d="M80 116Q98 98 122 102M240 116Q222 98 198 102" fill="none" stroke="#8A5230" stroke-width="7" stroke-linecap="round"/>
+        <path d="M150 184C155 180 165 180 170 184C168 191 164 194 160 194S152 191 150 184Z" fill="#E77A8F"/>
+        <path d="M144 212Q160 196 176 212" fill="none" stroke="#7A4650" stroke-width="4.5" stroke-linecap="round"/>
+        <ellipse cx="140" cy="244" rx="17" ry="13" transform="rotate(28 140 244)" fill="#F9BDC4"/><ellipse cx="180" cy="244" rx="17" ry="13" transform="rotate(-28 180 244)" fill="#F9BDC4"/>
+        <g color="#F58BAE"><use href="#bow" transform="translate(72 44) rotate(-22) scale(.62)"/><use href="#bow" transform="translate(248 44) rotate(22) scale(.62)"/></g>
+      </g>
+      <path class="tear" d="M86 206C78 218 76 226 84 230C93 231 95 220 86 206Z" fill="#8FD0F5" stroke="#fff" stroke-width="2"/>
+      <path class="tear tear--late" d="M248 206C240 218 238 226 246 230C255 231 257 220 248 206Z" fill="#8FD0F5" stroke="#fff" stroke-width="2"/>
+    </symbol>
+
+    <symbol id="dog" viewBox="0 0 320 290">
+      <g filter="url(#fx-sticker)" transform="translate(0 8)">
+        <path d="M70 200C60 250 62 300 62 330H258C258 300 260 250 250 200Z" fill="url(#g-dog)"/>
+        <path d="M160 14C178 2 196 10 200 22C238 34 262 74 262 122C262 186 222 226 160 226S58 186 58 122C58 74 82 34 120 22C124 10 142 2 160 14Z" fill="url(#g-dog)"/>
+        <path d="M86 44C44 40 14 84 18 136C20 176 40 196 58 190C78 182 72 120 92 74ZM234 44C276 40 306 84 302 136C300 176 280 196 262 190C242 182 248 120 228 74Z" fill="#B87842"/>
+        <path d="M34 120C32 150 40 172 52 174M286 120C288 150 280 172 268 174" fill="none" stroke="#93592C" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+        <ellipse cx="160" cy="168" rx="50" ry="40" fill="#FFF8EA"/>
+        <ellipse cx="110" cy="116" rx="13" ry="15" fill="url(#g-eye)"/><ellipse cx="210" cy="116" rx="13" ry="15" fill="url(#g-eye)"/>
+        <g fill="#fff"><circle cx="106" cy="110" r="5"/><circle cx="206" cy="110" r="5"/></g>
+        <circle cx="110" cy="116" r="36" fill="#fff" fill-opacity=".2" stroke="#6B1F2A" stroke-width="8"/><circle cx="210" cy="116" r="36" fill="#fff" fill-opacity=".2" stroke="#6B1F2A" stroke-width="8"/>
+        <path d="M146 112Q160 102 174 112" fill="none" stroke="#6B1F2A" stroke-width="8"/>
+        <path d="M88 104Q92 94 102 90M188 104Q192 94 202 90" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+        <path d="M142 146C150 138 170 138 178 146C178 158 168 164 160 164S142 158 142 146Z" fill="#4A2630"/><ellipse cx="154" cy="147" rx="6" ry="3" fill="#fff" opacity=".6"/>
+        <path d="M151 184H169V194C169 208 151 208 151 194Z" fill="#F58BA3"/>
+        <path d="M136 176C140 190 156 190 160 176C164 190 180 190 184 176M160 164V178" fill="none" stroke="#6B3A32" stroke-width="4.5" stroke-linecap="round"/>
+        <g color="#C79BEE"><use href="#bow" transform="translate(160 236) scale(.66)"/></g>
+      </g>
+    </symbol>
+
+    <symbol id="bouquet" viewBox="0 0 300 370">
+      <g filter="url(#fx-sticker)" transform="translate(0 6)">
+        <path d="M44 128C90 90 210 90 256 128L190 318H110Z" fill="#FFF6DC"/>
+        <use href="#tulip" transform="translate(72 142) rotate(-28) scale(1.1)"/><use href="#tulip" transform="translate(228 142) rotate(28) scale(1.1)"/>
+        <use href="#tulip" transform="translate(108 106) rotate(-14) scale(1.2)"/><use href="#tulip" transform="translate(192 106) rotate(14) scale(1.2)"/>
+        <use href="#tulip" transform="translate(150 84) scale(1.25)"/>
+        <use href="#tulip" transform="translate(122 158) rotate(-8) scale(1.15)"/><use href="#tulip" transform="translate(178 158) rotate(8) scale(1.15)"/>
+        <path d="M34 150C62 186 88 166 112 190C126 176 138 196 150 204C162 196 174 176 188 190C212 166 238 186 266 150L196 352H104Z" fill="url(#g-lav)"/>
+        <path d="M150 204V350M84 180L126 346M216 180L174 346" stroke="#9B6FC4" stroke-opacity=".35" stroke-width="3"/>
+        <g color="#F7A8C4"><use href="#bow" transform="translate(150 276) scale(.95)"/></g>
+      </g>
+    </symbol>
+
+    <symbol id="heart" viewBox="-40 -36 80 72"><use href="#heart-path" fill="url(#g-heart)" stroke="#fff" stroke-width="5" paint-order="stroke"/><path d="M-18-10C-19-17-15-20-11-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></symbol>
+
+    <symbol id="bow-sticker" viewBox="-90 -56 180 144"><g filter="url(#fx-sticker)"><use href="#bow"/></g></symbol>
+
+    <symbol id="paw" viewBox="0 0 100 100"><g fill="currentColor"><path d="M50 48C66 48 80 66 78 80C76 92 62 86 50 86S24 92 22 80C20 66 34 48 50 48Z"/><ellipse cx="16" cy="46" rx="10" ry="14" transform="rotate(-24 16 46)"/><ellipse cx="38" cy="26" rx="11" ry="16" transform="rotate(-6 38 26)"/><ellipse cx="62" cy="26" rx="11" ry="16" transform="rotate(6 62 26)"/><ellipse cx="84" cy="46" rx="10" ry="14" transform="rotate(24 84 46)"/></g></symbol>
+
+    <symbol id="compact-camera" viewBox="0 0 480 330">
+      <path d="M446 110C486 130 482 236 446 262" fill="none" stroke="#9B6FC4" stroke-width="10" stroke-linecap="round"/>
+      <g filter="url(#fx-sticker)">
+        <rect x="318" y="14" width="78" height="34" rx="12" fill="#F7A8C4"/><rect x="60" y="22" width="92" height="30" rx="10" fill="#A67AD0"/>
+        <rect x="16" y="36" width="440" height="278" rx="42" fill="url(#g-lav)"/>
+      </g>
+      <rect x="28" y="48" width="416" height="254" rx="32" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round" opacity=".85"/>
+      <rect x="44" y="66" width="294" height="218" rx="18" fill="#3A1D50"/>
+      <g fill="#FFFDF6"><circle cx="391" cy="180" r="38"/><circle cx="366" cy="98" r="13"/><circle cx="414" cy="98" r="13"/><rect x="354" y="244" width="32" height="24" rx="10"/><rect x="396" y="244" width="32" height="24" rx="10"/></g>
+      <circle cx="391" cy="180" r="15" fill="#F7A8C4"/><use href="#heart-path" transform="translate(391 180) scale(.3)" fill="#fff"/>
+      <path d="M391 149L397 157H385ZM391 211L397 203H385ZM360 180L368 174V186ZM422 180L414 174V186ZM362 91V105L373 98Z" fill="#9B6FC4"/><circle cx="414" cy="98" r="5" fill="#EC4452"/>
+    </symbol>
+
+    <symbol id="gift-camera" viewBox="0 0 330 350">
+      <g filter="url(#fx-sticker)">
+        <g transform="rotate(-3 165 280)"><rect x="80" y="196" width="170" height="142" rx="6" fill="#fff"/><rect x="92" y="206" width="146" height="104" fill="#FBE1EC"/><use href="#heart-path" transform="translate(165 278) scale(1)" fill="url(#g-heart)"/></g>
+        <rect x="216" y="12" width="50" height="30" rx="10" fill="#EC5A6B"/>
+        <path d="M54 28H276C296 28 304 40 306 58L318 210C320 234 308 246 288 246H42C22 246 10 234 12 210L24 58C26 40 34 28 54 28Z" fill="url(#g-cream)"/>
+        <path d="M16 182H314L318 210C320 234 308 246 288 246H42C22 246 10 234 12 210Z" fill="url(#g-lav)"/>
+      </g>
+      <rect x="66" y="222" width="198" height="11" rx="5.5" fill="#4B2263"/>
+      <path d="M22 108H94M236 108H309" stroke="#F58BAE" stroke-width="8"/><path d="M21 116H94M236 116H310" stroke="#FFCB45" stroke-width="8"/><path d="M21 124H94M236 124H311" stroke="#9B6FC4" stroke-width="8"/>
+      <circle cx="165" cy="120" r="74" fill="#fff"/><circle cx="165" cy="120" r="64" fill="#5E3A82"/><circle cx="165" cy="120" r="50" fill="#321A4A"/><circle cx="165" cy="120" r="37" fill="url(#g-lens)"/>
+      <ellipse cx="150" cy="102" rx="14" ry="9" transform="rotate(-35 150 102)" fill="#fff" opacity=".85"/><circle cx="182" cy="138" r="5" fill="#fff" opacity=".6"/>
+      <rect x="42" y="46" width="54" height="38" rx="9" fill="#4B2263"/><rect x="47" y="51" width="44" height="28" rx="6" fill="#EEF7FF"/><path d="M53 74L70 54M66 74L83 54" stroke="#C5D9EC" stroke-width="4"/>
+      <circle cx="266" cy="66" r="15" fill="#4B2263"/><circle cx="266" cy="66" r="9" fill="url(#g-lens)"/>
+      <circle cx="42" cy="206" r="7" fill="#fff"/><circle cx="288" cy="206" r="7" fill="#fff"/>
+    </symbol>
+
+    <symbol id="gift-envelope" viewBox="0 0 360 280">
+      <g filter="url(#fx-sticker)">
+        <rect x="14" y="24" width="332" height="236" rx="22" fill="#D3A9F6"/>
+        <path d="M16 246L152 132H208L344 246C340 256 334 260 324 260H36C26 260 20 256 16 246Z" fill="#DFBFFA"/>
+        <path d="M16 38L152 154C170 168 190 168 208 154L344 38C340 28 334 24 324 24H36C26 24 20 28 16 38Z" fill="#ECD6FF"/>
+      </g>
+      <path d="M34 42L158 146C172 157 188 157 202 146L326 42" fill="none" stroke="#9B6FC4" stroke-width="3.5" stroke-dasharray="9 8" stroke-linecap="round" opacity=".75"/>
+      <path d="M22 242L142 140M338 242L218 140" stroke="#9B6FC4" stroke-opacity=".35" stroke-width="3"/>
+      <g transform="translate(180 156) scale(1.75)"><use href="#heart-path" fill="url(#g-heart)" filter="url(#fx-puffy)"/></g>
+    </symbol>
+
+    <symbol id="gift-cassette" viewBox="0 0 370 260">
+      <g filter="url(#fx-sticker)"><rect x="14" y="14" width="342" height="230" rx="24" fill="#F7A8C4"/><path d="M82 244L98 194H272L288 244Z" fill="#E987AA"/></g>
+      <rect x="36" y="34" width="298" height="150" rx="14" fill="#FFF8E3"/>
+      <path d="M36 118H334V134H36Z" fill="#FFCB45"/><path d="M36 134H334V150H36Z" fill="#F58BAE"/><path d="M36 150H334V170C334 178 328 184 320 184H50C42 184 36 178 36 170Z" fill="#C79BEE"/>
+      <path d="M58 76H312" stroke="#D9B9F0" stroke-width="3"/>
+      <text x="185" y="70" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="34" fill="#4B2263">songs for you ♡</text>
+      <rect x="86" y="94" width="198" height="68" rx="34" fill="#4B2263"/><rect x="150" y="106" width="70" height="44" rx="6" fill="#8A62AE"/>
+      <g class="reel"><circle cx="122" cy="128" r="24" fill="#fff"/><path d="M122 108V148M105 118L139 138M105 138L139 118" stroke="#9B6FC4" stroke-width="6"/><circle cx="122" cy="128" r="10" fill="#4B2263"/></g>
+      <g class="reel"><circle cx="248" cy="128" r="24" fill="#fff"/><path d="M248 108V148M231 118L265 138M231 138L265 118" stroke="#9B6FC4" stroke-width="6"/><circle cx="248" cy="128" r="10" fill="#4B2263"/></g>
+      <g fill="#fff" stroke="#C9688C" stroke-width="2"><circle cx="30" cy="230" r="5"/><circle cx="340" cy="230" r="5"/><circle cx="122" cy="222" r="7"/><circle cx="248" cy="222" r="7"/></g>
+    </symbol>
+
+    <!-- small line icons -->
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5H21V19H9L2 12ZM12 9L18 15M18 9L12 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 13L10 19L20 6" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M16 16L21 21M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 0 1 18 10.5Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7H7.5L9 4.5H15L16.5 7H20A1.5 1.5 0 0 1 21.500 8.500V18A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V8.500A1.500 1.500 0 0 1 4 7Z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.600" fill="none" stroke="currentColor" stroke-width="2.200"/></symbol>
+    <symbol id="i-heart" viewBox="-32 -32 64 64"><use href="#heart-path" class="i-heart__shape" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5V19L8 12ZM5 5V19" fill="currentColor" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5V19L16 12ZM19 5V19" fill="currentColor" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500V19.500L19.500 12Z" fill="currentColor" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9A3 3 0 0 1 7 6H19L16 3M20 13V15A3 3 0 0 1 17 18H5L8 21" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <!-- ============ Background, shared by every screen ============ -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="corner corner--tl" data-corner="3"></div>
+    <div class="corner corner--br" data-corner="11" data-flip></div>
+    <svg class="corner-daisy"><use href="#daisy"/></svg>
+    <div class="stars" id="stars"></div>
+    <div class="grain"></div>
+  </div>
+
+  <main id="app">
+
+    <!-- 1. Passcode lock -->
+    <section class="screen lock is-active" id="lock" tabindex="-1" aria-labelledby="lock-title">
+      <div class="lock__photo">
+        <div class="hang"><div class="hang__swing">
+          <span class="rope" aria-hidden="true"></span>
+          <svg class="hang__bow" aria-hidden="true"><use href="#bow-sticker"/></svg>
+          <div class="scallop" data-scallop="18"><div class="photo-slot photo-slot--round" data-photo="lockPhoto"></div></div>
+          <svg class="hang__flower" aria-hidden="true"><use href="#daisy"/></svg>
+        </div></div>
+      </div>
+      <div class="lock__panel" data-torn="top-left" data-seed="33">
+        <div class="lock__label" data-torn="all" data-seed="14" data-in>
+          <span class="tape tape--gingham" aria-hidden="true"></span>
+          <h1 class="script" id="lock-title">Enter a passcode</h1>
+          <svg class="paw" aria-hidden="true"><use href="#paw"/></svg>
+        </div>
+        <div class="boxes" id="boxes" aria-hidden="true" data-in style="--i:1"></div>
+        <p class="lock__status" id="lock-status" role="status"></p>
+        <div class="keypad" id="keypad" data-in style="--i:2"></div>
+        <svg class="lock__daisy" aria-hidden="true"><use href="#daisy"/></svg>
+      </div>
+    </section>
+
+    <!-- 2. The question -->
+    <section class="screen" id="question" tabindex="-1" aria-labelledby="question-title">
+      <div class="stack">
+        <p class="script psst" data-in>i have something to say to you...</p>
+        <h1 class="heading heading--big" id="question-title" data-in style="--i:1.500">can we talk?</h1>
+        <div class="sticker sticker--kitten" data-in style="--i:4"><svg role="img" aria-label="A kitten holding pink tulips"><use href="#kitten-tulips"/></svg></div>
+        <div class="buttons" data-in style="--i:7">
+          <button class="btn" type="button" data-go="sorry">Okay ♡</button>
+          <button class="btn btn--cream" type="button" data-go="no">Not now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Not now -->
+    <section class="screen" id="no" tabindex="-1" aria-labelledby="no-title">
+      <div class="stack">
+        <h1 class="heading" id="no-title" data-in>that's okay, <span class="underlined">take your time</span></h1>
+        <div class="sticker sticker--kitten" data-in style="--i:2"><svg role="img" aria-label="A kitten holding strawberries"><use href="#kitten-berries"/></svg></div>
+        <div class="buttons" data-in style="--i:5"><button class="btn" type="button" data-go="question">I'm ready ♡</button></div>
+      </div>
+    </section>
+
+    <!-- 4. Sorry -->
+    <section class="screen" id="sorry" tabindex="-1" aria-labelledby="sorry-title">
+      <h1 class="sr-only" id="sorry-title">I'm sorry, <span data-config="name"></span>. One chance, please?</h1>
+      <div class="sorry">
+        <div class="ransom" data-ransom="SoRRy" data-from="0" aria-hidden="true"></div>
+        <div class="sorry__middle">
+          <div class="sticker sorry__hamster" data-in style="--i:6"><svg role="img" aria-label="A sad hamster with tears in its eyes"><use href="#hamster"/></svg></div>
+          <div class="cam" data-in style="--i:3">
+            <svg class="cam__body" aria-hidden="true"><use href="#compact-camera"/></svg>
+            <div class="cam__screen photo-slot" data-photo="cameraPhoto"></div>
+            <svg class="cam__heart cam__heart--1" aria-hidden="true"><use href="#heart"/></svg>
+            <svg class="cam__heart cam__heart--2" aria-hidden="true"><use href="#heart"/></svg>
+            <svg class="cam__heart cam__heart--3" aria-hidden="true"><use href="#heart"/></svg>
+          </div>
+          <div class="please" data-in style="--i:8">
+            <svg viewBox="0 0 90 60" aria-hidden="true"><path d="M84 46C62 56 30 46 12 18M9 36L11 16L30 21" fill="none" stroke="#6B1F2A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="tag" data-torn="sides" data-seed="21"><span class="script">please?</span></span>
+          </div>
+        </div>
+        <div class="ransom ransom--long" data-ransom="oNe ChaNCe" data-from="5" aria-hidden="true"></div>
+      </div>
+      <canvas id="petals" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- 5. Gift menu -->
+    <section class="screen" id="gifts" tabindex="-1" aria-labelledby="gifts-title">
+      <div class="stack stack--wide">
+        <div class="cloud" data-in>
+          <svg viewBox="0 0 460 150" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#fx-sticker)" fill="#fff" d="M70 128C22 132 4 92 34 72C22 38 72 18 100 38C122 4 178 4 200 28C228 2 290 4 306 32C342 8 398 22 396 56C446 58 454 118 404 122C386 142 340 144 318 130C290 146 240 146 220 132C188 148 136 146 118 132C102 140 82 138 70 128Z"/></svg>
+          <h1 class="script" id="gifts-title">click on each item to open</h1>
+        </div>
+        <div class="gifts">
+          <button class="gift" type="button" data-go="memories" data-in style="--i:3"><svg aria-hidden="true"><use href="#gift-camera"/></svg><span class="tag" data-torn="sides" data-seed="41"><span class="script">Memories</span></span></button>
+          <button class="gift" type="button" data-go="letter" data-in style="--i:5"><svg aria-hidden="true"><use href="#gift-envelope"/></svg><span class="tag" data-torn="sides" data-seed="42"><span class="script">Letter</span></span></button>
+          <button class="gift" type="button" data-go="song" data-in style="--i:7"><svg aria-hidden="true"><use href="#gift-cassette"/></svg><span class="tag" data-torn="sides" data-seed="43"><span class="script">Song</span></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Memories -->
+    <section class="screen" id="memories" tabindex="-1" aria-labelledby="memories-title">
+      <button class="btn btn--cream btn--back" type="button" data-go="gifts">Back</button>
+      <div class="mem" id="mem">
+        <div class="sticker mem__kitten" data-in style="--i:4"><svg role="img" aria-label="A kitten with a magnifying glass"><use href="#kitten-search"/></svg></div>
+        <h1 class="logo" id="memories-title" aria-label="Memories" data-in></h1>
+        <form class="search" id="search" role="search" data-in style="--i:1">
+          <div class="search__bar">
+            <svg class="search__icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="query" type="search" placeholder="Search our memories..." aria-label="Search our memories" autocomplete="off" enterkeyhint="search">
+            <button class="search__cam" id="surprise" type="button" aria-label="Open a random photo" title="Open a random photo"><svg aria-hidden="true"><use href="#i-camera"/></svg></button>
+          </div>
+          <button class="btn search__go" id="search-go" type="submit" hidden>Search memories →</button>
+        </form>
+        <p class="hand mem__line" data-in style="--i:2">Every search leads back to us ♡</p>
+        <div class="chips" data-in style="--i:3">
+          <button type="button" class="chip">our memories</button><button type="button" class="chip">you &amp; me</button><button type="button" class="chip">forever ♡</button>
+        </div>
+        <div class="results" id="results" hidden>
+          <p class="hand results__count" id="count" role="status"></p>
+          <ul class="grid" id="grid"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Letter -->
+    <section class="screen" id="letter" tabindex="-1" aria-labelledby="letter-title">
+      <button class="btn btn--cream btn--back" type="button" data-go="gifts">Back</button>
+      <div class="letter">
+        <article class="paper letter__card" data-torn="all" data-seed="5" data-in>
+          <span class="tape tape--gingham letter__tape" aria-hidden="true"></span>
+          <h1 class="script letter__for" id="letter-title">for <span data-config="name"></span></h1>
+          <p class="hand letter__text" data-config="letter"></p>
+          <p class="script letter__from">from <span data-config="from"></span> ♡</p>
+        </article>
+        <div class="letter__dog" data-in style="--i:3"><svg role="img" aria-label="A dog wearing round glasses"><use href="#dog"/></svg></div>
+        <button class="letter__tulips" id="open-secret" type="button" data-in style="--i:4">
+          <svg aria-hidden="true"><use href="#bouquet"/></svg>
+          <span class="tag" data-torn="sides" data-seed="27"><span class="script">Click me ♡</span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7b. Flowers: opens from the bouquet, goes back to the letter by itself -->
+    <section class="screen" id="flowers" tabindex="-1" aria-label="Flowers for you">
+      <canvas id="flowers-canvas" role="img" aria-label="A bouquet of pink lilies and roses made of tiny dots, with a blue butterfly"></canvas>
+      <button class="btn btn--cream btn--back" type="button" data-go="letter">Back</button>
+    </section>
+
+    <!-- 8. Song -->
+    <section class="screen" id="song" tabindex="-1" aria-labelledby="song-title">
+      <button class="btn btn--cream btn--back" type="button" data-go="gifts">Back</button>
+      <div class="paper song" data-torn="all" data-seed="17" data-in>
+        <span class="tape song__tape" aria-hidden="true"></span>
+        <div class="video" id="video">
+          <div id="yt-host"></div>
+          <video id="song-video" preload="metadata" playsinline hidden></video>
+          <div class="video__box" id="music-box" hidden>
+            <svg aria-hidden="true"><use href="#gift-cassette"/></svg>
+            <p class="hand" id="video-note"></p>
+          </div>
+        </div>
+        <h1 class="script song__title" id="song-title"></h1>
+        <p class="song__artist" id="song-artist"></p>
+        <div class="progress">
+          <span id="time-now">0:00</span>
+          <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the song">
+          <span id="time-end">0:00</span>
+        </div>
+        <div class="controls">
+          <button class="ctl ctl--heart" id="c-heart" type="button" aria-label="Love this song" aria-pressed="false"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+          <button class="ctl" id="c-prev" type="button" aria-label="Previous"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button class="ctl ctl--play" id="c-play" type="button" aria-label="Play"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button class="ctl" id="c-next" type="button" aria-label="Next"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button class="ctl" id="c-repeat" type="button" aria-label="Repeat" aria-pressed="false"><svg aria-hidden="true"><use href="#i-repeat"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Background sound on/off -->
+  <button class="sound" id="sound" type="button" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/>
+      <path class="sound__on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>
+      <path class="sound__off" d="M16 9.5l5 5M21 9.5l-5 5"/>
+    </svg>
+  </button>
+
+  <!-- Photo viewer -->
+  <dialog class="viewer" id="viewer" aria-label="Photo">
+    <figure class="viewer__card">
+      <div class="photo-slot viewer__photo" id="viewer-photo"></div>
+      <figcaption class="script" id="viewer-caption"></figcaption>
+    </figure>
+    <div class="buttons">
+      <button class="btn btn--cream btn--small" id="viewer-prev" type="button" aria-label="Previous photo">←</button>
+      <button class="btn btn--small" type="button" data-close>Close</button>
+      <button class="btn btn--cream btn--small" id="viewer-next" type="button" aria-label="Next photo">→</button>
+    </div>
+  </dialog>
+
+  <!-- Hidden message -->
+  <dialog class="secret" id="secret" aria-label="A secret message">
+    <div class="paper paper--lavender secret__card" data-torn="all" data-seed="9">
+      <span class="tape tape--yellow" aria-hidden="true"></span>
+      <svg class="secret__heart" aria-hidden="true"><use href="#heart"/></svg>
+      <p class="hand" data-config="secretMessage"></p>
+      <button class="btn btn--small" type="button" data-close>Close ♡</button>
+    </div>
+  </dialog>
+
+  <script src="js/main.js"></script>
+  <script src="js/bouquet/shapes.js"></script>
+  <script src="js/bouquet/shaders.js"></script>
+  <script src="js/bouquet/main.js"></script>
+</body>
+</html>
